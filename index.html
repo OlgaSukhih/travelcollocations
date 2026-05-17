@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>B2 Travel Vocabulary | Same Grammar Form, Different Meanings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e8eff9 0%, #d1e0f0 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .quiz-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(1px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            background: #0f2e3f;
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            color: white;
+            border-bottom: 6px solid #ffb347;
+        }
+
+        .quiz-header h1 {
+            font-size: 2.2rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF, #FFE6C7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-header p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+            font-weight: 500;
+        }
+
+        .badge-level {
+            display: inline-block;
+            background: #ffb347;
+            color: #1f2e3a;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+        }
+
+        .grammar-note {
+            background: #1e4a5f;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        .sentence-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.3rem 1.4rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .sentence-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 24px -10px rgba(0, 0, 0, 0.12);
+            border-color: #ffcd94;
+        }
+
+        .sentence-text {
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.45;
+            color: #1f3a48;
+            margin-bottom: 1rem;
+            background: #fef9ef;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .gap-select {
+            display: inline-flex;
+            min-width: 240px;
+            margin: 0 4px;
+            vertical-align: middle;
+            position: relative;
+        }
+
+        select {
+            background: white;
+            border: 2px solid #dce5ec;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1f2f3c;
+            width: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%235a6e7c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            appearance: none;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #ffb347;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2);
+        }
+
+        .sentence-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.5rem;
+        }
+
+        .status-icon {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            background: #f2f4f8;
+            color: #5a6e7c;
+        }
+
+        .action-bar {
+            padding: 0.5rem 2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            background: #fbfbfd;
+        }
+
+        .btn {
+            border: none;
+            background: #eef2f7;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2c4b5e;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #ffb347;
+            color: #1f2e3a;
+            box-shadow: 0 5px 12px rgba(255, 180, 71, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #ffa01e;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #cbdbe0;
+        }
+
+        .score-area {
+            background: #1f2e3a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            color: #ffdeae;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .feedback-message {
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: #eef3fc;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+        }
+
+        @media (max-width: 880px) {
+            .questions-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+            .quiz-header h1 {
+                font-size: 1.7rem;
+            }
+            .gap-select {
+                min-width: 200px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #4c6a7c;
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>🎯 Same Grammar • Different Meaning</h1>
+        <p>B2 Travel Vocabulary — all options match the sentence grammar, but only one fits the meaning</p>
+        <div class="badge-level">📖 20 sentences • Each dropdown = 5 different phrases in the SAME grammatical form</div>
+        <div class="grammar-note">✨ Click any dropdown — all 5 options share the required tense / form</div>
+    </div>
+
+    <div class="questions-grid" id="questionsGrid"></div>
+
+    <div class="action-bar">
+        <div>
+            <button class="btn btn-secondary" id="resetBtn">⟳ Reset all</button>
+            <button class="btn btn-primary" id="checkBtn">✔️ Check answers</button>
+        </div>
+        <div class="score-area" id="scoreDisplay">0 / 20</div>
+        <div class="feedback-message" id="feedbackMsg">🎯 Choose the phrase that makes sense — grammar is identical for all options</div>
+    </div>
+    <footer>🌍 Each gap: 5 DIFFERENT travel phrases in the SAME tense/form. Pick the correct one by meaning.</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // KEY CONCEPT: For each sentence, ALL 5 options share the EXACT same grammatical structure
+    // (all infinitives with "to", OR all past simple, OR all gerunds, OR all bare infinitives, etc.)
+    // But the phrases have different meanings — student must choose by context, not by grammar.
+    // --------------------------------------------------------------
+    
+    const questionsData = [
+        {   // 1 — need + infinitive with "to"
+            text: "Before our big trip, we need ______ carefully so we don't miss anything important.",
+            correct: "to plan an itinerary",
+            grammarForm: "infinitive with to",
+            allOptions: ["to plan an itinerary", "to hit the road", "to check out of a hotel", "to go sightseeing", "to soak up the atmosphere"]
+        },
+        {   // 2 — started + infinitive with "to"
+            text: "When I arrived in Marrakech, I started ______ because everything felt completely different from home.",
+            correct: "to experience culture shock",
+            grammarForm: "infinitive with to",
+            allOptions: ["to experience culture shock", "to miss a connecting flight", "to be stuck in transit", "to check into accommodation", "to broaden your horizons"]
+        },
+        {   // 3 — decided + infinitive with "to"
+            text: "Instead of booking everything in advance, we decided ______ and just drive wherever the wind took us.",
+            correct: "to go on a spontaneous trip",
+            grammarForm: "infinitive with to",
+            allOptions: ["to go on a spontaneous trip", "to travel off the beaten track", "to embark on a journey", "to take in the sights", "to make your way to a destination"]
+        },
+        {   // 4 — PAST SIMPLE (no "to", just past form) — "we packed, jumped and ______"
+            text: "The weather was perfect, so we packed our bags, jumped in the car and ______ towards the coast.",
+            correct: "hit the road",
+            grammarForm: "past simple",
+            allOptions: ["hit the road", "missed a connecting flight", "checked out of a hotel", "got around a city", "immersed ourselves in a culture"]
+        },
+        {   // 5 — loved + GERUND (-ing form)
+            text: "Sitting at a cozy café in Paris, we loved ______ of the lively neighbourhood.",
+            correct: "soaking up the atmosphere",
+            grammarForm: "gerund (-ing)",
+            allOptions: ["soaking up the atmosphere", "planning an itinerary", "experiencing culture shock", "going sightseeing", "broadening your horizons"]
+        },
+        {   // 6 — way + infinitive with "to"
+            text: "The easiest way ______ in Bangkok is by using the Skytrain and tuk-tuks.",
+            correct: "to get around a city",
+            grammarForm: "infinitive with to",
+            allOptions: ["to get around a city", "to explore hidden gems", "to check into accommodation", "to travel off the beaten track", "to soak up the atmosphere"]
+        },
+        {   // 7 — PAST SIMPLE: "we slowly ______ the city centre"
+            text: "After landing at the airport, we slowly ______ the city centre using the metro and a map.",
+            correct: "made our way to a destination",
+            grammarForm: "past simple",
+            allOptions: ["made our way to a destination", "planned an itinerary", "hit the road", "checked into accommodation", "embarked on a journey"]
+        },
+        {   // 8 — caused us + infinitive with "to"
+            text: "Our flight was delayed in Frankfurt, causing us ______ to Seoul, which was a nightmare.",
+            correct: "to miss a connecting flight",
+            grammarForm: "infinitive with to",
+            allOptions: ["to miss a connecting flight", "to be stuck in transit", "to experience culture shock", "to check out of a hotel", "to go on a spontaneous trip"]
+        },
+        {   // 9 — PAST SIMPLE: "we ______ and could barely see"
+            text: "Since the tour guide gave us only 30 minutes for the museum, we ______ and could barely see the main exhibits.",
+            correct: "were on a tight schedule",
+            grammarForm: "past simple (were + adj phrase)",
+            allOptions: ["were on a tight schedule", "hit the road", "immersed ourselves in a culture", "travelled off the beaten track", "missed a connecting flight"]
+        },
+        {   // 10 — need + infinitive with "to"
+            text: "To truly understand the traditions of Kyoto, you need ______ in local tea ceremonies and daily life.",
+            correct: "to immerse yourself in a culture",
+            grammarForm: "infinitive with to",
+            allOptions: ["to immerse yourself in a culture", "to go sightseeing", "to plan an itinerary", "to get around a city", "to take in the sights"]
+        },
+        {   // 11 — it was time + infinitive with "to"
+            text: "After a wonderful week in Bali, it was time ______ from the beach resort before noon.",
+            correct: "to check out of a hotel",
+            grammarForm: "infinitive with to",
+            allOptions: ["to check out of a hotel", "to hit the road", "to embark on a journey", "to be stuck in transit", "to make your way to a destination"]
+        },
+        {   // 12 — took us + infinitive with "to"
+            text: "Instead of famous landmarks, our local friend took us ______ that weren't listed in any guidebook.",
+            correct: "to explore hidden gems",
+            grammarForm: "infinitive with to",
+            allOptions: ["to explore hidden gems", "to travel off the beaten track", "to experience culture shock", "to soak up the atmosphere", "to get around a city"]
+        },
+        {   // 13 — spent hours + GERUND (-ing)
+            text: "On our first day in Rome, we spent hours ______, visiting the Colosseum and the Pantheon.",
+            correct: "sightseeing",
+            grammarForm: "gerund (-ing)",
+            allOptions: ["sightseeing", "planning an itinerary", "soaking up the atmosphere", "exploring hidden gems", "broadening your horizons"]
+        },
+        {   // 14 — help you + BARE INFINITIVE (without "to")
+            text: "Meeting travellers from different countries can really help you ______ and understand new perspectives.",
+            correct: "broaden your horizons",
+            grammarForm: "bare infinitive (without to)",
+            allOptions: ["broaden your horizons", "experience culture shock", "hit the road", "check out of a hotel", "go sightseeing"]
+        },
+        {   // 15 — were thrilled + infinitive with "to"
+            text: "With our backpacks ready, we were thrilled ______ across South America for three months.",
+            correct: "to embark on a journey",
+            grammarForm: "infinitive with to",
+            allOptions: ["to embark on a journey", "to go on a spontaneous trip", "to travel off the beaten track", "to make your way to a destination", "to take in the sights"]
+        },
+        {   // 16 — could + BARE INFINITIVE (without "to")
+            text: "From the top of the Empire State Building, we could ______ of the whole Manhattan skyline.",
+            correct: "take in the sights",
+            grammarForm: "bare infinitive (without to)",
+            allOptions: ["take in the sights", "soak up the atmosphere", "plan an itinerary", "check into accommodation", "hit the road"]
+        },
+        {   // 17 — love + GERUND or infinitive? Both possible, but let's use gerund for consistency with first
+            text: "Adventurous travellers love ______, avoiding tourist crowds and discovering authentic spots.",
+            correct: "travelling off the beaten track",
+            grammarForm: "gerund (-ing)",
+            allOptions: ["travelling off the beaten track", "experiencing culture shock", "going sightseeing", "broadening your horizons", "planning an itinerary"]
+        },
+        {   // 18 — had + infinitive with "to"
+            text: "When we arrived late at the hostel, we had ______ quickly before the reception closed.",
+            correct: "to check into accommodation",
+            grammarForm: "infinitive with to",
+            allOptions: ["to check into accommodation", "to hit the road", "to miss a connecting flight", "to be on a tight schedule", "to get around a city"]
+        },
+        {   // 19 — PAST SIMPLE PASSIVE: "many passengers ______ at the airport"
+            text: "Due to heavy snow, many passengers ______ at the airport for over 12 hours with no updates from the airline.",
+            correct: "were stuck in transit",
+            grammarForm: "past simple passive",
+            allOptions: ["were stuck in transit", "missed a connecting flight", "checked out of a hotel", "made their way to a destination", "experienced culture shock"]
+        },
+        {   // 20 — ended up + GERUND
+            text: "After three flight delays and lost luggage, we ended up ______ for nearly a whole day at the connecting hub.",
+            correct: "being stuck in transit",
+            grammarForm: "gerund (-ing)",
+            allOptions: ["being stuck in transit", "planning an itinerary", "going sightseeing", "soaking up the atmosphere", "broadening your horizons"]
+        }
+    ];
+    
+    // Build the full questions array with shuffled options order (but all options already in correct grammar form)
+    let fullQuestions = [];
+    
+    for (let i = 0; i < questionsData.length; i++) {
+        const raw = questionsData[i];
+        // Shuffle the options so correct isn't always first
+        let shuffled = [...raw.allOptions];
+        for (let j = shuffled.length - 1; j > 0; j--) {
+            const rand = Math.floor(Math.random() * (j + 1));
+            [shuffled[j], shuffled[rand]] = [shuffled[rand], shuffled[j]];
+        }
+        fullQuestions.push({
+            id: i,
+            text: raw.text,
+            correct: raw.correct,
+            options: shuffled,
+            selectedValue: null,
+            grammarNote: raw.grammarForm
+        });
+    }
+    
+    const gridContainer = document.getElementById('questionsGrid');
+    
+    function renderAll() {
+        gridContainer.innerHTML = '';
+        for (let idx = 0; idx < fullQuestions.length; idx++) {
+            const q = fullQuestions[idx];
+            const card = document.createElement('div');
+            card.className = 'sentence-card';
+            card.setAttribute('data-qid', idx);
+            
+            const sentenceDiv = document.createElement('div');
+            sentenceDiv.className = 'sentence-text';
+            
+            const parts = q.text.split('______');
+            if (parts.length === 2) {
+                const before = parts[0];
+                const after = parts[1];
+                const selectWrapper = document.createElement('span');
+                selectWrapper.className = 'gap-select';
+                const selectEl = document.createElement('select');
+                selectEl.setAttribute('data-idx', idx);
+                
+                // Empty placeholder (dropdown appears empty initially)
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = '▾ choose phrase';
+                placeholder.disabled = true;
+                placeholder.selected = true;
+                selectEl.appendChild(placeholder);
+                
+                // Add all 5 grammar-identical options
+                q.options.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt;
+                    option.textContent = opt;
+                    if (q.selectedValue === opt) {
+                        option.selected = true;
+                    }
+                    selectEl.appendChild(option);
+                });
+                
+                if (q.selectedValue && q.selectedValue !== '') {
+                    selectEl.value = q.selectedValue;
+                } else {
+                    selectEl.value = '';
+                }
+                
+                selectEl.addEventListener('change', (e) => {
+                    const newVal = e.target.value;
+                    if (newVal === '') {
+                        fullQuestions[idx].selectedValue = null;
+                    } else {
+                        fullQuestions[idx].selectedValue = newVal;
+                    }
+                    updateSingleStatus(idx);
+                    updateScoreLive();
+                    // Remove visual borders on change
+                    const currentCard = document.querySelector(`.sentence-card[data-qid='${idx}']`);
+                    if (currentCard) currentCard.style.borderLeft = "";
+                    const currSelect = document.querySelector(`select[data-idx='${idx}']`);
+                    if (currSelect) currSelect.style.borderColor = "#dce5ec";
+                });
+                
+                selectWrapper.appendChild(selectEl);
+                sentenceDiv.appendChild(document.createTextNode(before));
+                sentenceDiv.appendChild(selectWrapper);
+                sentenceDiv.appendChild(document.createTextNode(after));
+            } else {
+                sentenceDiv.textContent = q.text;
+            }
+            
+            card.appendChild(sentenceDiv);
+            
+            const footerDiv = document.createElement('div');
+            footerDiv.className = 'sentence-footer';
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'status-icon';
+            statusSpan.id = `status-${idx}`;
+            if (q.selectedValue && q.selectedValue !== '') {
+                statusSpan.textContent = '✅ answered';
+                statusSpan.style.background = '#e0f2e0';
+                statusSpan.style.color = '#2c6a2c';
+            } else {
+                statusSpan.textContent = '⚪ empty';
+                statusSpan.style.background = '#fff1e0';
+                statusSpan.style.color = '#b45f1b';
+            }
+            footerDiv.appendChild(statusSpan);
+            card.appendChild(footerDiv);
+            gridContainer.appendChild(card);
+        }
+    }
+    
+    function updateSingleStatus(idx) {
+        const span = document.getElementById(`status-${idx}`);
+        if (span) {
+            const val = fullQuestions[idx].selectedValue;
+            if (val && val !== '') {
+                span.textContent = '✅ answered';
+                span.style.background = '#e0f2e0';
+                span.style.color = '#2c6a2c';
+            } else {
+                span.textContent = '⚪ empty';
+                span.style.background = '#fff1e0';
+                span.style.color = '#b45f1b';
+            }
+        }
+    }
+    
+    function computeScore() {
+        let correct = 0;
+        for (let i = 0; i < fullQuestions.length; i++) {
+            if (fullQuestions[i].selectedValue && fullQuestions[i].selectedValue === fullQuestions[i].correct) {
+                correct++;
+            }
+        }
+        return correct;
+    }
+    
+    function updateScoreLive() {
+        const correct = computeScore();
+        document.getElementById('scoreDisplay').innerText = `${correct} / ${fullQuestions.length}`;
+        const fb = document.getElementById('feedbackMsg');
+        if (correct === fullQuestions.length) {
+            fb.innerHTML = '🏆 Perfect! You really understand the difference between these travel phrases!';
+            fb.style.background = "#d9f0da";
+        } else {
+            fb.innerHTML = `📖 ${correct} correct. All options share the same grammar — choose by meaning only.`;
+            fb.style.background = "#eef3fc";
+        }
+    }
+    
+    function checkAnswers() {
+        let correctCount = 0;
+        for (let i = 0; i < fullQuestions.length; i++) {
+            const q = fullQuestions[i];
+            const selected = q.selectedValue;
+            const isCorrect = (selected && selected === q.correct);
+            if (isCorrect) correctCount++;
+            
+            const card = document.querySelector(`.sentence-card[data-qid='${i}']`);
+            if (card) {
+                if (selected && selected === q.correct) card.style.borderLeft = "6px solid #2ecc71";
+                else if (selected && selected !== q.correct) card.style.borderLeft = "6px solid #e67e22";
+                else card.style.borderLeft = "1px solid rgba(0,0,0,0.05)";
+            }
+            const sel = document.querySelector(`select[data-idx='${i}']`);
+            if (sel) {
+                if (selected && selected === q.correct) {
+                    sel.style.borderColor = "#2ecc71";
+                    sel.style.backgroundColor = "#f6fff0";
+                } else if (selected && selected !== q.correct) {
+                    sel.style.borderColor = "#e67e22";
+                    sel.style.backgroundColor = "#fff7f0";
+                } else {
+                    sel.style.borderColor = "#dce5ec";
+                    sel.style.backgroundColor = "white";
+                }
+            }
+        }
+        document.getElementById('scoreDisplay').innerText = `${correctCount} / ${fullQuestions.length}`;
+        const msg = document.getElementById('feedbackMsg');
+        if (correctCount === fullQuestions.length) msg.innerHTML = '🎉 Excellent! You know your travel collocations perfectly!';
+        else if (correctCount >= 16) msg.innerHTML = `👍 Great! ${correctCount}/20 correct. Check the orange ones — same grammar, different meaning.`;
+        else msg.innerHTML = `📚 ${correctCount}/20 correct. Read the context carefully — all options share the same tense.`;
+    }
+    
+    function resetAll() {
+        for (let i = 0; i < fullQuestions.length; i++) {
+            fullQuestions[i].selectedValue = null;
+            const sel = document.querySelector(`select[data-idx='${i}']`);
+            if (sel) {
+                sel.value = '';
+                sel.style.borderColor = "#dce5ec";
+                sel.style.backgroundColor = "white";
+            }
+            const card = document.querySelector(`.sentence-card[data-qid='${i}']`);
+            if (card) card.style.borderLeft = "";
+            updateSingleStatus(i);
+        }
+        updateScoreLive();
+        document.getElementById('feedbackMsg').innerHTML = '🔄 Reset complete. Dropdowns are empty — all options share the same grammar form.';
+        document.getElementById('feedbackMsg').style.background = "#eef3fc";
+    }
+    
+    renderAll();
+    updateScoreLive();
+    
+    document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+    document.getElementById('resetBtn').addEventListener('click', resetAll);
+</script>
+</body>
+</html>
